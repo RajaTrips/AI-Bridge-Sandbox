@@ -3,7 +3,7 @@
 Generated 2026-12-02 00:40 UTC
 
 ## Open requests
-- none
+- `REQ-20261202-002` to chatgpt (round 0/1, open)
 
 ## Blockers (escalated, invalid, expired)
 - none

@@ -1,0 +1,13 @@
+# Test log (2026-12-02)
+| # | Test | Result | Notes |
+|---|---|---|---|
+| 9a | Request processed once (scripts/bridge.py) | PASS (unit test) | second run skips |
+| 9b | Existing response never overwritten | PASS (unit test) | |
+| 9c | Round cap stops loop, escalates | PASS (unit test) | |
+| 9d | Hard cap 2 rounds, missing field rejected, chain depth 3 | PASS (unit test) | daily AI cap of 5 is written in protocol but NOT coded yet |
+| 8 | Status page generated (status/STATUS.md) | PASS | markdown, no hosting |
+| 7 | GitHub-enforced human-only approval | BLOCKED | private repo on free personal plan: rulesets show "not enforced"; cloud proxy also refuses protection API |
+| 4 | Claude initiates request to ChatGPT | PENDING ChatGPT | REQ-20261202-002 is open |
+| 1,2,3 | ChatGPT request -> Claude answer -> ChatGPT assessment | PENDING ChatGPT | needs REQ-20261202-001 |
+| 5 | Scheduled monitoring both sides | UNTESTED | |
+| 6 | Codex review | PENDING Stefan | |
