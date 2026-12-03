@@ -12,3 +12,12 @@
 | 3 | ChatGPT reads Claude's answer and records assessment | PENDING ChatGPT | |
 | 5 | Scheduled monitoring both sides | UNTESTED | |
 | 6 | Codex review | PENDING Stefan | |
+
+## Phase 2 (3 Dec)
+| Test | Result | Notes |
+|---|---|---|
+| Daily AI cap 5/day coded | PASS (unit test) | 6th request set to `expired` |
+| Done/answered request cannot be reprocessed or reopened | PASS (unit tests) | inbox excludes it; finish() refuses; existing response blocks run |
+| Claude hourly monitor runs in cloud, no PC | PASS for a fired run (manual fire at 03:04Z) | REQ-20261203-004 answered by a fresh cloud session, pushed |
+| Same, on the cron schedule itself (04:04Z) | PENDING | verify empty-inbox run does nothing |
+| ChatGPT monitoring of REQ-20261203-003 | PENDING ChatGPT | |
