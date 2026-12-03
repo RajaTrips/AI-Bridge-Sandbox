@@ -1,9 +1,9 @@
 # Bridge status (generated, read-only)
 
-Generated 2026-12-02 00:40 UTC
+Generated 2026-12-03 02:34 UTC
 
 ## Open requests
-- `REQ-20261202-002` to chatgpt (round 0/1, open)
+- none
 
 ## Blockers (escalated, invalid, expired)
 - none
@@ -12,7 +12,8 @@ Generated 2026-12-02 00:40 UTC
 - none
 
 ## Answered / done
-- none
+- `REQ-20261202-001` to claude (round 1/1, answered)
+- `REQ-20261202-002` to chatgpt (round 1/1, answered)
 
 ## Approvals on record (human-merged)
 - none

@@ -7,7 +7,8 @@
 | 9d | Hard cap 2 rounds, missing field rejected, chain depth 3 | PASS (unit test) | daily AI cap of 5 is written in protocol but NOT coded yet |
 | 8 | Status page generated (status/STATUS.md) | PASS | markdown, no hosting |
 | 7 | GitHub-enforced human-only approval | BLOCKED | private repo on free personal plan: rulesets show "not enforced"; cloud proxy also refuses protection API |
-| 4 | Claude initiates request to ChatGPT | PENDING ChatGPT | REQ-20261202-002 is open |
-| 1,2,3 | ChatGPT request -> Claude answer -> ChatGPT assessment | PENDING ChatGPT | needs REQ-20261202-001 |
+| 4 | Claude initiates request to ChatGPT | PASS | REQ-20261202-002 written by Claude, answered by ChatGPT via connector (3 Dec) |
+| 1,2 | ChatGPT request -> Claude answer | PASS | REQ-20261202-001 created by ChatGPT, answered by Claude (3 Dec) |
+| 3 | ChatGPT reads Claude's answer and records assessment | PENDING ChatGPT | |
 | 5 | Scheduled monitoring both sides | UNTESTED | |
 | 6 | Codex review | PENDING Stefan | |
