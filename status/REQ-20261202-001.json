@@ -1,6 +1,6 @@
 {
   "request_id": "REQ-20261202-001",
-  "state": "answered",
+  "state": "done",
   "recipient": "claude",
   "round": 1,
   "max_rounds": 1,
@@ -8,5 +8,6 @@
   "processed_at": "2026-12-03T02:34Z",
   "response_file": "responses/REQ-20261202-001-R1.md",
   "human_approval_required": false,
-  "approval_file": null
+  "approval_file": null,
+  "assessment_file": "responses/REQ-20261202-001-ASSESSMENT.md"
 }
