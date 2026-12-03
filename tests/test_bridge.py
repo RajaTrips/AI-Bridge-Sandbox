@@ -37,4 +37,21 @@ class T1(unittest.TestCase):
         self.assertTrue(bridge.validate("REQ-20261202-913")[0]); self.assertFalse(bridge.validate("REQ-20261202-914")[0])
     def test_status_page(self):
         mk("REQ-20261202-906"); self.assertIn("REQ-20261202-906", bridge.status_md())
+class T2(T1):
+    def test_daily_cap_sixth_expires(self):
+        ids = [f"REQ-20261202-92{i}" for i in range(6)]
+        for i in ids: mk(i, recipient="claude")
+        for i in ids:  # template created date is the same placeholder; force one day
+            f = bridge.REQ/f"{i}.md"; f.write_text(f.read_text().replace("created: YYYY-MM-DDTHH:MMZ","created: 2026-12-02T01:00Z").replace("sender: chatgpt | claude | codex | founder","sender: chatgpt"))
+        self.assertEqual(bridge.inbox("claude"), ids[:5])
+        a, m = bridge.process(ids[5], "claude"); self.assertFalse(a); self.assertIn("daily AI cap", m)
+        self.assertEqual(bridge.load_status(ids[5])["state"], "expired")
+    def test_done_request_not_in_inbox_and_finish_refuses(self):
+        mk("REQ-20261202-931"); st = bridge.load_status("REQ-20261202-931"); st["state"]="done"
+        (bridge.STAT/"REQ-20261202-931.json").write_text(json.dumps(st))
+        self.assertEqual(bridge.inbox("claude"), [])
+        with self.assertRaises(SystemExit): bridge.finish("REQ-20261202-931","claude")
+    def test_tampered_reopen_with_response_ignored(self):
+        mk("REQ-20261202-932"); (bridge.RESP/"REQ-20261202-932-R1.md").write_text("x")
+        self.assertEqual(bridge.inbox("claude"), [])
 if __name__ == "__main__": unittest.main()
